@@ -9,7 +9,8 @@ return {
           local bufnr = args.buf
           -- If Pyright is not attached to this buffer, start it.
           if #vim.lsp.get_clients({ bufnr = bufnr, name = "pyright" }) == 0 then
-            vim.cmd("LspStart pyright")
+            --vim.cmd("LspStart pyright")
+            pcall(vim.cmd, "LspStart pyright")
           end
         end,
       })
